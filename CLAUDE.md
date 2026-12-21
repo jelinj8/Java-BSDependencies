@@ -37,7 +37,9 @@ All changes must be propagated from `master` to the relevant version branches to
 
 ## Module Overview
 
-Sub-modules (`client`, `service`, `servicedef`, `jaxb`, `hibernate`, `log4j`, `slf4j`, `mysql`, `mariadb`, `ojdbc`, `httpclient`, `flyingsaucer`, `ooxml`, `freemarker`, `mail`, `junit`, `webcam`) are POM-only artifacts that group dependencies by concern. They contain no version declarations of their own — all versions are defined in the **root `pom.xml`**.
+Sub-modules (`client`, `service`, `servicedef`, `jaxb`, `hibernate`, `log4j`, `slf4j`, `mysql`, `mariadb`, `ojdbc`, `httpclient`, `jackson`, `jackson3`, `flyingsaucer`, `ooxml`, `freemarker`, `mail`, `junit`, `webcam`) are POM-only artifacts that group dependencies by concern. They contain no version declarations of their own — all versions are defined in the **root `pom.xml`**.
+
+**`jackson` and `jackson3` modules** — Jackson 2 (`com.fasterxml.jackson`, Java 8+) is on all branches with one version on `master`. Jackson 3 (`tools.jackson`, JDK 17+) uses `tools.jackson-version17` and its module is listed in `<modules>` only on the 17+ branches. The packages differ, so an application can import both; `jackson-annotations` (2.x line) is shared.
 
 ## Version Properties
 
