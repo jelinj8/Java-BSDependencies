@@ -36,6 +36,9 @@
 		<org.openjfx-javafx-version17>21.0.13.1</org.openjfx-javafx-version17>
 		<org.openjfx-javafx-version23>XX</org.openjfx-javafx-version23>
 		<org.openjfx-javafx-version>${org.openjfx-javafx-version17}</org.openjfx-javafx-version>
+		<!-- Jackson 3 (tools.jackson) requires JDK 17; the group dependency-management-jackson3
+		     is built only on the 17+ branches -->
+		<tools.jackson-version17>3.3.1</tools.jackson-version17>
 		<!-- do not reorder/reformat -->
 		
 	</properties>
@@ -86,6 +89,8 @@
 		<module>servicedef</module>
 		<module>ojdbc</module>
 		<module>httpclient</module>
+		<module>jackson</module>
+		<module>jackson3</module>
 		<module>slf4j</module>
 		<module>junit</module>
 		<module>webcam</module>
@@ -96,6 +101,18 @@
 			<dependency>
 				<groupId>cz.bliksoft.java</groupId>
 				<artifactId>dependency-management-client</artifactId>
+				<version>${revision}</version>
+				<type>pom</type>
+			</dependency>
+			<dependency>
+				<groupId>cz.bliksoft.java</groupId>
+				<artifactId>dependency-management-jackson</artifactId>
+				<version>${revision}</version>
+				<type>pom</type>
+			</dependency>
+			<dependency>
+				<groupId>cz.bliksoft.java</groupId>
+				<artifactId>dependency-management-jackson3</artifactId>
 				<version>${revision}</version>
 				<type>pom</type>
 			</dependency>
@@ -484,6 +501,40 @@
 				<groupId>org.apache.httpcomponents.client5</groupId>
 				<artifactId>httpclient5</artifactId>
 				<version>5.6.5</version>
+			</dependency>
+
+			<!-- Jackson 2 (com.fasterxml.jackson), Java 8+, all branches -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>2.23.1</version>
+			</dependency>
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-core</artifactId>
+				<version>2.23.1</version>
+			</dependency>
+			<!-- annotations of the 2.x line, used by Jackson 2 and Jackson 3 alike -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-annotations</artifactId>
+				<version>2.23</version>
+			</dependency>
+			<dependency>
+				<groupId>com.fasterxml.jackson.datatype</groupId>
+				<artifactId>jackson-datatype-jsr310</artifactId>
+				<version>2.23.1</version>
+			</dependency>
+			<!-- Jackson 3 (tools.jackson), JDK 17+, version per branch -->
+			<dependency>
+				<groupId>tools.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>${tools.jackson-version17}</version>
+			</dependency>
+			<dependency>
+				<groupId>tools.jackson.core</groupId>
+				<artifactId>jackson-core</artifactId>
+				<version>${tools.jackson-version17}</version>
 			</dependency>
 
 			<dependency>

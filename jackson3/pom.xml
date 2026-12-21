@@ -1,0 +1,32 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>cz.bliksoft.java</groupId>
+		<artifactId>dependency-management</artifactId>
+		<version>${revision}</version>
+	</parent>
+
+	<!-- Built only on the JDK 17+ branches (listed in their root <modules>) -->
+	<artifactId>dependency-management-jackson3</artifactId>
+	<name>Dependency Management Jackson 3</name>
+	<description>Jackson 3 (tools.jackson, java.time included), JDK 17+; can be used next to Jackson 2</description>
+	<packaging>pom</packaging>
+
+	<dependencies>
+		<dependency>
+			<groupId>tools.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>tools.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-annotations</artifactId>
+		</dependency>
+	</dependencies>
+</project>
