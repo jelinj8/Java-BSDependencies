@@ -29,7 +29,7 @@
         <org.xhtmlrenderer-flying-saucer-log4j-version>9.4.1</org.xhtmlrenderer-flying-saucer-log4j-version>
 		
 		<org.junit.jupiter-junit-jupiter>5.14.5</org.junit.jupiter-junit-jupiter>
-		<org.apache.maven.plugins-maven-surefire-plugin>3.6.1</org.apache.maven.plugins-maven-surefire-plugin>
+		<org.apache.maven.plugins-maven-surefire-plugin>3.7.0</org.apache.maven.plugins-maven-surefire-plugin>
 		<!-- JavaFX lines by minimum JDK (17.0.x: JDK 11+, 21.0.x: JDK 17+, 25.x: JDK 23+);
 		     the selector points at the line of the branch -->
 		<org.openjfx-javafx-version11>XX</org.openjfx-javafx-version11>
