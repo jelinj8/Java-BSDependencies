@@ -44,8 +44,11 @@ jobs:
     # Pin an explicit local repo path and force a fresh SNAPSHOT check every run - see
     # SYS/devenv's samples/maven-snapshot-deploy.yml header for why both are needed given the
     # runner's shared, persistent Maven cache.
+    # The local repo is per branch: the branches are usually pushed together, so their jobs run
+    # concurrently and share the artifact-level maven-metadata-*.xml of the same artifactIds; with
+    # one common repo they corrupted that file ("in epilog non whitespace content is not allowed").
     env:
-      MAVEN_OPTS: "-Dmaven.repo.local=/tmp/m2-repo"
+      MAVEN_OPTS: "-Dmaven.repo.local=/tmp/m2-repo-bsdependencies-${{ github.ref_name }}"
     steps:
       - name: Clone repository
         run: |
