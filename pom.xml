@@ -42,8 +42,8 @@
 		<!-- Apache POI lines by minimum JDK (5.x: JDK 8+, 6.x: JDK 17+); the selector points at the
 		     line of the branch -->
 		<org.apache.poi-poi-version8>XX</org.apache.poi-poi-version8>
-		<org.apache.poi-poi-version17>XX</org.apache.poi-poi-version17>
-		<org.apache.poi-poi-version>XX</org.apache.poi-poi-version>
+		<org.apache.poi-poi-version17>6.0.1</org.apache.poi-poi-version17>
+		<org.apache.poi-poi-version>${org.apache.poi-poi-version17}</org.apache.poi-poi-version>
 		<!-- do not reorder/reformat -->
 		
 	</properties>
