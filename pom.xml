@@ -36,15 +36,14 @@
 		<org.openjfx-javafx-version17>XX</org.openjfx-javafx-version17>
 		<org.openjfx-javafx-version23>25.0.5.1</org.openjfx-javafx-version23>
 		<org.openjfx-javafx-version>${org.openjfx-javafx-version23}</org.openjfx-javafx-version>
-		<org.openjfx-javafx-version>XX</org.openjfx-javafx-version>
 		<!-- Jackson 3 (tools.jackson) requires JDK 17; the group dependency-management-jackson3
 		     is built only on the 17+ branches -->
 		<tools.jackson-version17>3.3.1</tools.jackson-version17>
 		<!-- Apache POI lines by minimum JDK (5.x: JDK 8+, 6.x: JDK 17+); the selector points at the
 		     line of the branch -->
 		<org.apache.poi-poi-version8>XX</org.apache.poi-poi-version8>
-		<org.apache.poi-poi-version17>XX</org.apache.poi-poi-version17>
-		<org.apache.poi-poi-version>XX</org.apache.poi-poi-version>
+		<org.apache.poi-poi-version17>6.0.1</org.apache.poi-poi-version17>
+		<org.apache.poi-poi-version>${org.apache.poi-poi-version17}</org.apache.poi-poi-version>
 		<!-- do not reorder/reformat -->
 		
 	</properties>
