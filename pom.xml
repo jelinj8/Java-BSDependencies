@@ -313,7 +313,7 @@
 			<dependency>
 				<groupId>com.google.zxing</groupId>
 				<artifactId>core</artifactId>
-				<version>3.5.4</version>
+				<version>3.6.0</version>
 			</dependency>
 
 			<!-- https://github.com/weisJ/jsvg - SVG rendering (Java 8 bytecode) -->
@@ -493,13 +493,13 @@
 			<dependency>
 				<groupId>org.apache.httpcomponents.core5</groupId>
 				<artifactId>httpcore5</artifactId>
-				<version>5.4.4</version>
+				<version>5.5.1</version>
 			</dependency>
 
 			<dependency>
 				<groupId>org.apache.httpcomponents.client5</groupId>
 				<artifactId>httpclient5</artifactId>
-				<version>5.6.5</version>
+				<version>5.7</version>
 			</dependency>
 
 			<!-- Jackson 2 (com.fasterxml.jackson), Java 8+, all branches -->
@@ -539,7 +539,7 @@
 			<dependency>
 				<groupId>org.json</groupId>
 				<artifactId>json</artifactId>
-				<version>20260814</version>
+				<version>20261213</version>
 			</dependency>
 
 			<!-- https://mvnrepository.com/artifact/xalan/xalan -->
