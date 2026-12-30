@@ -11,7 +11,7 @@
 # buildable branch. A plain `mvn deploy` from the root (no -N) builds/deploys the whole reactor -
 # parent + all modules - in one run, which is what's wanted here.
 #
-# No EXTRA_MAVEN_OWNERS needed - the cz.bliksoft.java groupIds in this pom are all inside
+# MAVEN_OWNERS is empty (Maven Central only) - the cz.bliksoft.java groupIds in this pom are all inside
 # <dependencyManagement> (declared managed versions for consumers), not actual <dependencies> of
 # this project itself, so there's nothing to resolve from another registry.
 #
@@ -49,25 +49,19 @@ jobs:
     # one common repo they corrupted that file ("in epilog non whitespace content is not allowed").
     env:
       MAVEN_OPTS: "-Dmaven.repo.local=/tmp/m2-repo-bsdependencies-${{ github.ref_name }}"
+      MAVEN_OWNERS: ""
     steps:
       - name: Clone repository
         run: |
           git clone --branch "${{ github.ref_name }}" \
             "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@${{ vars.REGISTRY_URL }}/${{ github.repository }}.git" src
 
+      # Maven Central and the registries of MAVEN_OWNERS, for dependencies and plugins; the script is
+      # in the maven-jdk image. The token is read from MVN_TOKEN.
       - name: Write Maven settings.xml
-        run: |
-          cat > settings.xml <<'SETTINGSEOF'
-          <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
-            <servers>
-              <server>
-                <id>forgejo-deploy</id>
-                <username>bot</username>
-                <password>${env.MVN_TOKEN}</password>
-              </server>
-            </servers>
-          </settings>
-          SETTINGSEOF
+        run: forgejo-maven-settings > settings.xml
+        env:
+          REGISTRY_URL: ${{ vars.REGISTRY_URL }}
 
       - name: Determine modules to deploy
         working-directory: src
